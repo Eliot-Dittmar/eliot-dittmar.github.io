@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Eliot Dittmar – Press Start</title>
+<meta name="claude:search" content="Page de liens personnelle au style jeu vidéo rétro 8 bits. Des Rubik’s cubes 3D tournent en arrière-plan. Boutons vers TikTok, Instagram, GitHub et un panneau Spotify « en cours d’écoute ». Ressemble à un écran titre d’arcade ou à un Linktree pixelisé.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+:root{--bg:#120a2a;--ink:#f6f1ff;--panel:#1d1245;--line:#ffd23f;--pink:#ff4fa3;--cyan:#3de7ff;--green:#5dff7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120a2a;--ink:#f6f1ff}}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Press Start 2P",ui-monospace,Menlo,monospace;line-height:1.7;overflow-x:hidden}
+#scene{position:fixed;inset:0;perspective:900px;overflow:hidden;z-index:0;pointer-events:none}
+#scene::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px),rgba(18,10,42,.3)}
+.cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin var(--d) linear infinite,float calc(var(--d)*.7) ease-in-out infinite alternate}
+.cubie{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.cubie i{position:absolute;inset:0;background:#07050f;box-shadow:inset 0 0 0 3px #000;border-radius:4px;backface-visibility:hidden}
+@keyframes spin{from{transform:rotateX(-25deg) rotateY(0)}to{transform:rotateX(335deg) rotateY(360deg)}}
+@keyframes float{from{margin-top:-14px}to{margin-top:14px}}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:40px 18px 48px}
+h1{font-size:clamp(20px,6vw,30px);margin:0 0 8px;text-align:center;color:var(--line);text-shadow:4px 4px 0 var(--pink)}
+.sub{text-align:center;font-size:10px;margin:0 0 28px;color:var(--cyan)}
+.blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{display:block;margin:0 0 16px;padding:16px 14px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:12px;border:4px solid var(--c);box-shadow:6px 6px 0 var(--c);transition:transform .08s,box-shadow .08s}
+.btn:hover,.btn:focus-visible{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--c);outline:none}
+.btn:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+.btn small{display:block;font-size:8px;margin-top:6px;opacity:.75}
+.np{margin-top:26px;padding:16px;background:var(--panel);border:4px solid var(--green);box-shadow:6px 6px 0 var(--green)}
+.np h2{font-size:11px;margin:0 0 12px;color:var(--green)}
+.bars{display:flex;gap:4px;align-items:flex-end;height:34px;margin-bottom:12px}
+.bars b{flex:1;background:var(--green);animation:eq .9s steps(5) infinite alternate}
+@keyframes eq{from{height:15%}to{height:100%}}
+.np p{font-size:8px;margin:0;opacity:.85}
+.foot{text-align:center;font-size:8px;margin-top:26px;color:var(--pink)}
+@media (prefers-reduced-motion:reduce){.cube,.bars b,.blink{animation:none}}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<main>
+  <h1>ELIOT DITTMAR</h1>
+  <p class="sub">CHOISIS TON LIEN<span class="blink"> _</span></p>
+  <a class="btn" style="--c:var(--pink)" href="https://www.tiktok.com/@ditt_killer" target="_blank" rel="noopener">TIKTOK<small>@ditt_killer</small></a>
+  <a class="btn" style="--c:var(--cyan)" href="https://www.instagram.com/eliot_ditt/" target="_blank" rel="noopener">INSTAGRAM<small>@eliot_ditt</small></a>
+  <a class="btn" style="--c:var(--line)" href="https://github.com/Eliot-Dittmar" target="_blank" rel="noopener">GITHUB<small>Eliot-Dittmar</small></a>
+  <section class="np" aria-label="Spotify">
+    <h2>♪ EN COURS D’ÉCOUTE</h2>
+    <div class="bars" aria-hidden="true"></div>
+    <p>Emplacement Spotify. Le titre en direct s’affichera ici une fois relié à Last.fm ou à l’API Spotify.</p>
+  </section>
+  <p class="foot">1 JOUEUR – PRESS START</p>
+</main>
+<script>
+(function(){
+  var C=["#ff3b3b","#ff9a1f","#ffffff","#ffd23f","#3b6bff","#2fd45a"];
+  var T=["translateZ(","rotateY(180deg) translateZ(","rotateY(90deg) translateZ(","rotateY(-90deg) translateZ(","rotateX(90deg) translateZ(","rotateX(-90deg) translateZ("];
+  var scene=document.getElementById("scene");
+  var cfg=[];
+  cfg.forEach(function(c,n){
+    var s=c[2],cube=document.createElement("div");
+    cube.className="cube";
+    cube.style.cssText="--s:"+s+"px;--d:"+c[3]+"s;left:"+c[0]+"%;top:"+c[1]+"%;animation-delay:-"+(n*5)+"s";
+    for(var f=0;f<6;f++){
+      var face=document.createElement("div");
+      face.className="face";
+      face.style.transform=T[f]+(s/2)+"px)";
+      for(var k=0;k<9;k++){
+        var i=document.createElement("i");
+        i.style.background=C[Math.random()<.45?f:Math.floor(Math.random()*6)];
+        face.appendChild(i);
+      }
+      cube.appendChild(face);
+    }
+    scene.appendChild(cube);
+  });
+  var D=[[10,14,96,26],[74,10,80,32],[78,58,120,40],[6,62,110,34],[44,80,70,24]];
+  var CL=["#2fd45a","#3b6bff","#ff3b3b","#ff9a1f","#ffffff","#ffd23f"];
+  var TF=["","rotateY(180deg)","rotateY(90deg)","rotateY(-90deg)","rotateX(90deg)","rotateX(-90deg)"];
+  var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function rp(p,a,g){var x=p[0],y=p[1],z=p[2];
+    if(a==1)return g>0?[z,y,-x]:[-z,y,x];
+    if(a==0)return g>0?[x,-z,y]:[x,z,-y];
+    return g>0?[-y,x,z]:[y,-x,z];}
+  D.forEach(function(d,n){
+    var s=d[2],c=s/3,el=document.createElement("div"),cs=[];
+    el.className="cube";
+    el.style.cssText="--s:"+s+"px;--d:"+d[3]+"s;left:"+d[0]+"%;top:"+d[1]+"%;animation-delay:-"+(n*5)+"s";
+    for(var x=-1;x<2;x++)for(var y=-1;y<2;y++)for(var z=-1;z<2;z++){
+      var q=document.createElement("div");
+      q.className="cubie";
+      q.style.cssText="width:"+c+"px;height:"+c+"px;margin:-"+c/2+"px 0 0 -"+c/2+"px";
+      var base="translate3d("+x*c+"px,"+y*c+"px,"+z*c+"px)";
+      var on=[z==1,z==-1,x==1,x==-1,y==-1,y==1];
+      for(var f=0;f<6;f++){
+        var fc=document.createElement("i");
+        fc.style.transform=TF[f]+" translateZ("+c/2+"px)";
+        if(on[f])fc.style.background=CL[f];
+        q.appendChild(fc);
+      }
+      q.style.transform=base;
+      el.appendChild(q);
+      cs.push({e:q,p:[x,y,z],b:base});
+    }
+    scene.appendChild(el);
+    function turn(){
+      var a=Math.floor(Math.random()*3),l=Math.floor(Math.random()*3)-1,g=Math.random()<.5?1:-1;
+      var ls=cs.filter(function(o){return o.p[a]==l}),R=["rotateX(","rotateY(","rotateZ("][a],t0=performance.now();
+      function st(t){
+        var k=Math.min((t-t0)/600,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+        ls.forEach(function(o){o.e.style.transform=R+g*90*e+"deg) "+o.b});
+        if(k<1)requestAnimationFrame(st);
+        else{
+          ls.forEach(function(o){o.b=R+g*90+"deg) "+o.b;o.p=rp(o.p,a,g);o.e.style.transform=o.b});
+          setTimeout(turn,400+Math.random()*600);
+        }
+      }
+      requestAnimationFrame(st);
+    }
+    if(!still)setTimeout(turn,n*400);
+  });
+  var bars=document.querySelector(".bars");
+  for(var b=0;b<16;b++){
+    var e=document.createElement("b");
+    e.style.animationDelay="-"+(Math.random()*.9).toFixed(2)+"s";
+    e.style.animationDuration=(.5+Math.random()*.7).toFixed(2)+"s";
+    bars.appendChild(e);
+  }
+})();
+</script>
+</body>
+</html>
